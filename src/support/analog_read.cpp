@@ -17,10 +17,9 @@ void adc_init() {
     SETBIT(ADCSRA, ADIE); // Interrupt enable
     initialize_timer(Timer0, 125000);
 
-        // Auto Trigger Enable bit
-    SETBIT(ADCSRA, ADATE);
+    
     // ADTS bits for Timer0 Compare Match A
-    SETBIT(ADCSRB, ADTS0); SETBIT(ADCSRB, ADTS1); SETBIT(ADCSRA, ADSC);
+    SETBIT(ADCSRA, ADSC);
     
 }
 
@@ -35,9 +34,9 @@ void select_ch(uint8_t channel) {
 uint16_t analog_read(uint8_t channel) {
 
     select_ch(channel);
+    SETBIT(ADCSRA, ADSC);    // manually start a fresh conversion on the new channel
     while(!adc_ready);
     adc_ready = 0;
-
     return ADC;
 }
 
